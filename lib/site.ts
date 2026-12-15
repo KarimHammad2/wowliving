@@ -14,6 +14,24 @@ export function cityNameFromSlug(slug: string) {
   return cities.find((city) => citySlug(city) === slug.toLowerCase()) ?? null
 }
 
+const englishCityNames: Partial<Record<CityName, string>> = {
+  Zürich: 'Zurich',
+  Luzern: 'Lucerne',
+}
+
+export function cityDisplayName(city: string, language: 'DE' | 'EN' = 'DE') {
+  if (language !== 'EN') return city
+  return englishCityNames[city as CityName] ?? city
+}
+
+export function apartmentPath(apartment: Pick<Apartment, 'id' | 'city'>) {
+  return `/serviced-apartments/${citySlug(apartment.city)}/apartments/${apartment.id}`
+}
+
+export function findApartment(city: string, id: string) {
+  return baselApartments.find((apartment) => apartment.id === id && citySlug(apartment.city) === city.toLowerCase()) ?? null
+}
+
 export const phoneDisplay = '+41 41 552 33 33'
 export const phoneHref = 'tel:+41415523333'
 
@@ -109,7 +127,7 @@ export const footerGroups = [
     ['Kontakt', '/contact'],
   ],
   [
-    ['Serviced Apartments', '/serviced-apartments/basel'],
+    ['Serviced Apartments', '/serviced-apartments'],
     ['Business Apartments', '/business-apartment'],
     ['Untermiete', '/untermiete'],
     ['Q&A', '/faq'],
@@ -118,6 +136,26 @@ export const footerGroups = [
     ['Living in a Podcast', '/podcast'],
     ['News', '/news'],
     ['Was ist ein Serviced Apartment?', '/what-is-serviced-apartment'],
+  ],
+] as const
+
+export const footerGroupsEn = [
+  [
+    ['About', '/about'],
+    ['Concept', '/concept'],
+    ['Partner up', '/partner'],
+    ['Philosophy', '/philosophy'],
+    ['Contact', '/contact'],
+  ],
+  [
+    ['Serviced Apartments', '/serviced-apartments'],
+    ['Business Apartments', '/business-apartment'],
+    ['Subletting', '/untermiete'],
+  ],
+  [
+    ['Living in a Podcast', '/podcast'],
+    ['News', '/news'],
+    ['What is a serviced apartment?', '/what-is-serviced-apartment'],
   ],
 ] as const
 
@@ -130,7 +168,7 @@ export const menuPrimary = [
 ] as const
 
 export const menuSecondary = [
-  ['Serviced Apartments', '/serviced-apartments/basel'],
+  ['Serviced Apartments', '/serviced-apartments'],
   ['Business Apartments', '/business-apartment'],
   ['Untermiete', '/untermiete'],
 ] as const
@@ -144,50 +182,306 @@ export type Apartment = {
   area: number
   address: string
   images: string[]
+  isNew?: boolean
 }
 
 export const baselApartments: Apartment[] = [
   {
-    id: 'basel-rheingasse-1',
+    id: 'listing-01',
     title: 'Rheingasse 25, Basel',
     city: 'Basel',
     price: 'CHF 2500 - 3000',
     rooms: 2.5,
     area: 37,
     address: 'Rheingasse 25, Basel',
-    images: ['/images/listing-basel-1.jpg'],
+    images: ['/images/listings/apt-01-1.jpg', '/images/listings/apt-01-2.jpg'],
+    isNew: true,
   },
   {
-    id: 'basel-rheingasse-2',
-    title: 'Rheingasse 25, Basel',
+    id: 'listing-02',
+    title: 'Kannenfeldstrasse 12, Basel',
     city: 'Basel',
     price: 'CHF 2500 - 3000',
     rooms: 2.5,
-    area: 37,
-    address: 'Rheingasse 25, Basel',
-    images: ['/images/listing-basel-2.jpg'],
+    area: 46,
+    address: 'Kannenfeldstrasse 12, Basel',
+    images: ['/images/listings/apt-02-1.jpg', '/images/listings/apt-02-2.jpg'],
+    isNew: false,
   },
   {
-    id: 'basel-rheingasse-3',
+    id: 'listing-03',
     title: 'Rheingasse 25, Basel',
     city: 'Basel',
-    price: 'CHF 2500 - 3000',
-    rooms: 2.5,
-    area: 37,
+    price: 'CHF 3500 - 4000',
+    rooms: 3.5,
+    area: 61,
     address: 'Rheingasse 25, Basel',
-    images: ['/images/listing-basel-3.jpg'],
+    images: ['/images/listings/apt-03-1.jpg', '/images/listings/apt-03-2.jpg'],
+    isNew: true,
   },
   {
-    id: 'basel-rheingasse-4',
-    title: 'Rheingasse 25, Basel',
+    id: 'listing-04',
+    title: 'Lothringerstrasse 169, Basel',
     city: 'Basel',
     price: 'CHF 2500 - 3000',
     rooms: 2.5,
-    area: 37,
-    address: 'Rheingasse 25, Basel',
-    images: ['/images/listing-basel-4.jpg'],
+    area: 47,
+    address: 'Lothringerstrasse 169, Basel',
+    images: ['/images/listings/apt-04-1.jpg', '/images/listings/apt-04-2.jpg'],
+    isNew: true,
+  },
+  {
+    id: 'listing-05',
+    title: 'Lothringerstrasse 169, Basel',
+    city: 'Basel',
+    price: 'CHF 2500 - 3000',
+    rooms: 3.5,
+    area: 61,
+    address: 'Lothringerstrasse 169, Basel',
+    images: ['/images/listings/apt-05-1.jpg', '/images/listings/apt-05-2.jpg'],
+    isNew: true,
+  },
+  {
+    id: 'listing-06',
+    title: 'Kannenfeldstrasse 55, Basel',
+    city: 'Basel',
+    price: 'CHF 3000 - 3500',
+    rooms: 3,
+    area: 62,
+    address: 'Kannenfeldstrasse 55, Basel',
+    images: ['/images/listings/apt-06-1.jpg', '/images/listings/apt-06-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-07',
+    title: 'Strassburgerallee 1, Basel',
+    city: 'Basel',
+    price: 'CHF 2000 - 2500',
+    rooms: 2.5,
+    area: 44,
+    address: 'Strassburgerallee 1, Basel',
+    images: ['/images/listings/apt-07-1.jpg', '/images/listings/apt-07-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-08',
+    title: 'Bristenweg 10, Basel',
+    city: 'Basel',
+    price: 'CHF 2000 - 2500',
+    rooms: 1.5,
+    area: 28,
+    address: 'Bristenweg 10, Basel',
+    images: ['/images/listings/apt-08-1.jpg', '/images/listings/apt-08-2.jpg'],
+    isNew: true,
+  },
+  {
+    id: 'listing-09',
+    title: 'Bristenweg 10, Basel',
+    city: 'Basel',
+    price: 'CHF 1500 - 2000',
+    rooms: 1.5,
+    area: 25,
+    address: 'Bristenweg 10, Basel',
+    images: ['/images/listings/apt-09-1.jpg', '/images/listings/apt-09-2.jpg'],
+    isNew: true,
+  },
+  {
+    id: 'listing-10',
+    title: 'Bristenweg 10, Basel',
+    city: 'Basel',
+    price: 'CHF 2000 - 2500',
+    rooms: 1.5,
+    area: 31,
+    address: 'Bristenweg 10, Basel',
+    images: ['/images/listings/apt-10-1.jpg', '/images/listings/apt-10-2.jpg'],
+    isNew: true,
+  },
+  {
+    id: 'listing-11',
+    title: 'Strassburgerallee 1, Basel',
+    city: 'Basel',
+    price: 'CHF 1500 - 2000',
+    rooms: 1.5,
+    area: 30,
+    address: 'Strassburgerallee 1, Basel',
+    images: ['/images/listings/apt-11-1.jpg', '/images/listings/apt-11-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-12',
+    title: 'Strassburgerallee 1, Basel',
+    city: 'Basel',
+    price: 'CHF 1500 - 2000',
+    rooms: 1.5,
+    area: 24,
+    address: 'Strassburgerallee 1, Basel',
+    images: ['/images/listings/apt-12-1.jpg', '/images/listings/apt-12-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-13',
+    title: 'Bristenweg 10, Basel',
+    city: 'Basel',
+    price: 'CHF 2500 - 3000',
+    rooms: 2.5,
+    area: 45,
+    address: 'Bristenweg 10, Basel',
+    images: ['/images/listings/apt-13-1.jpg', '/images/listings/apt-13-2.jpg'],
+    isNew: true,
+  },
+  {
+    id: 'listing-14',
+    title: 'Kannenfeldstrasse 12, Basel',
+    city: 'Basel',
+    price: 'CHF 1500 - 2000',
+    rooms: 1.5,
+    area: 30,
+    address: 'Kannenfeldstrasse 12, Basel',
+    images: ['/images/listings/apt-14-1.jpg', '/images/listings/apt-14-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-15',
+    title: 'Kannenfeldstrasse 12, Basel',
+    city: 'Basel',
+    price: 'CHF 3500 - 4000',
+    rooms: 3.5,
+    area: 86,
+    address: 'Kannenfeldstrasse 12, Basel',
+    images: ['/images/listings/apt-15-1.jpg', '/images/listings/apt-15-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-16',
+    title: 'Strassburgerallee 1, Basel',
+    city: 'Basel',
+    price: 'CHF 2000 - 2500',
+    rooms: 2.5,
+    area: 45,
+    address: 'Strassburgerallee 1, Basel',
+    images: ['/images/listings/apt-16-1.jpg', '/images/listings/apt-16-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-17',
+    title: 'Bristenweg 10, Basel',
+    city: 'Basel',
+    price: 'CHF 2500 - 3000',
+    rooms: 2.5,
+    area: 45,
+    address: 'Bristenweg 10, Basel',
+    images: ['/images/listings/apt-17-1.jpg', '/images/listings/apt-17-2.jpg'],
+    isNew: true,
+  },
+  {
+    id: 'listing-18',
+    title: 'Chamerstrasse 23, Hünenberg',
+    city: 'Hünenberg',
+    price: 'CHF 4000 - 4500',
+    rooms: 3.5,
+    area: 73,
+    address: 'Chamerstrasse 23, Hünenberg',
+    images: ['/images/listings/apt-19-1.jpg', '/images/listings/apt-19-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-19',
+    title: 'Industriestrasse 70, Zug',
+    city: 'Zug',
+    price: 'CHF 2500 - 3000',
+    rooms: 1.5,
+    area: 32,
+    address: 'Industriestrasse 70, Zug',
+    images: ['/images/listings/apt-20-1.jpg', '/images/listings/apt-20-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-20',
+    title: 'Industriestrasse 70, Zug',
+    city: 'Zug',
+    price: 'CHF 3500 - 4000',
+    rooms: 2.5,
+    area: 42,
+    address: 'Industriestrasse 70, Zug',
+    images: ['/images/listings/apt-21-1.jpg', '/images/listings/apt-21-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-21',
+    title: 'Industriestrasse 70, Zug',
+    city: 'Zug',
+    price: 'CHF 2500 - 3000',
+    rooms: 1.5,
+    area: 38,
+    address: 'Industriestrasse 70, Zug',
+    images: ['/images/listings/apt-22-1.jpg', '/images/listings/apt-22-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-22',
+    title: 'Industriestrasse 70, Zug',
+    city: 'Zug',
+    price: 'CHF 2500 - 3000',
+    rooms: 1.5,
+    area: 30,
+    address: 'Industriestrasse 70, Zug',
+    images: ['/images/listings/apt-23-1.jpg', '/images/listings/apt-23-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-23',
+    title: 'Industriestrasse 70, Zug',
+    city: 'Zug',
+    price: 'CHF 2500 - 3000',
+    rooms: 1.5,
+    area: 25,
+    address: 'Industriestrasse 70, Zug',
+    images: ['/images/listings/apt-24-1.jpg', '/images/listings/apt-24-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-24',
+    title: 'Chamerstrasse 23, Hünenberg',
+    city: 'Hünenberg',
+    price: 'CHF 2500 - 3000',
+    rooms: 1.5,
+    area: 50,
+    address: 'Chamerstrasse 23, Hünenberg',
+    images: ['/images/listings/apt-25-1.jpg', '/images/listings/apt-25-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-25',
+    title: 'Chamerstrasse 23, Hünenberg',
+    city: 'Hünenberg',
+    price: 'CHF 3000 - 3500',
+    rooms: 2.5,
+    area: 50,
+    address: 'Chamerstrasse 23, Hünenberg',
+    images: ['/images/listings/apt-26-1.jpg', '/images/listings/apt-26-2.jpg'],
+    isNew: false,
+  },
+  {
+    id: 'listing-26',
+    title: 'Surenweg 2a, Walchwil',
+    city: 'Walchwil',
+    price: 'CHF 8000 - 8500',
+    rooms: 5.5,
+    area: 180,
+    address: 'Surenweg 2a, Walchwil',
+    images: ['/images/listings/apt-28-1.jpg', '/images/listings/apt-28-2.jpg'],
+    isNew: false,
   },
 ]
+
+const cityApartmentNames: Partial<Record<CityName, string[]>> = {
+  Zug: ['Zug', 'Hünenberg', 'Walchwil'],
+}
+
+export function apartmentsForCity(city: string) {
+  const names = cityApartmentNames[city as CityName] ?? [city]
+  return baselApartments.filter((apartment) => names.includes(apartment.city))
+}
 
 export type CityPageContent = {
   heroImage?: string

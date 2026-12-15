@@ -9,9 +9,9 @@ const pins = [
   [34, 70],
 ]
 
-export function ApartmentMap() {
+export function ApartmentMap({ city = 'Basel' }: { city?: string }) {
   return (
-    <div className="apartment-map" role="img" aria-label="Kartenansicht Basel. Die Markierungen sind Platzhalter und keine verifizierten Wohnungsstandorte.">
+    <div className="apartment-map" role="img" aria-label={`Kartenansicht ${city}. Die Markierungen sind Platzhalter und keine verifizierten Wohnungsstandorte.`}>
       <Image src="/images/basel-map-reference.jpg" alt="" fill sizes="(max-width: 800px) 92vw, 36vw" />
       {pins.map(([left, top], index) => (
         <svg aria-hidden="true" className="map-pin" key={index} viewBox="0 0 24 32" style={{ left: `${left}%`, top: `${top}%` }}>

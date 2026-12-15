@@ -1,15 +1,26 @@
-import type { Apartment } from '@/lib/site'
+import Link from 'next/link'
+import { apartmentPath, type Apartment } from '@/lib/site'
 import { ApartmentImageCarousel } from './apartment-image-carousel'
+
+function formatRooms(rooms: number) {
+  return Number.isInteger(rooms) ? String(rooms) : rooms.toFixed(1)
+}
 
 export function ApartmentListingCard({ apartment }: { apartment: Apartment }) {
   return (
     <article className="listing-card">
+      <Link className="listing-card-link" href={apartmentPath(apartment)}>
+        <span className="sr-only">{apartment.address}</span>
+      </Link>
       <div className="listing-image">
-        <ApartmentImageCarousel images={apartment.images} alt={`${apartment.title} in ${apartment.city}`} sizes="(max-width: 700px) 92vw, 30vw" />
+        <ApartmentImageCarousel images={apartment.images} alt={`${apartment.address}`} sizes="(max-width: 800px) 92vw, 30vw" />
+        {apartment.isNew && <img className="listing-badge" src="/images/listings/new-badge.png" alt="New" />}
       </div>
       <div className="listing-meta">
-        {apartment.price} | {apartment.rooms.toFixed(1)} ZIMMER | {apartment.area} M²
-        <span className="listing-address">{apartment.address}</span>
+        <p className="listing-specs">
+          {apartment.price} | {formatRooms(apartment.rooms)} Zimmer | {apartment.area} m<sup>2</sup>
+        </p>
+        <p className="listing-address">{apartment.address}</p>
       </div>
     </article>
   )

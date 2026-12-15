@@ -2,12 +2,12 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { CityNavigation } from './city-navigation'
 import { HamburgerMenu } from './hamburger-menu'
 import { Chevron } from './icons'
 import { LocationDropdown, ServicedApartmentsTrigger } from './location-dropdown'
+import { useLocale } from './locale-provider'
 import { PhoneContactTab } from './phone-contact-tab'
 
 function MenuIcon() {
@@ -18,32 +18,23 @@ function MenuIcon() {
   )
 }
 
-export function WowHeader({
-  activeCity,
-  filters,
-  homeExperience = false,
-  brandHref = '/',
-}: {
-  activeCity?: string
-  filters?: ReactNode
-  /** Same header layout as the homepage (phone row, standorte, scroll collapse). */
-  homeExperience?: boolean
-  brandHref?: string
-}) {
+export function WowHeader() {
+  const { language } = useLocale()
+  const english = language === 'EN'
+  const labels = english
+    ? { sublet: 'Sublet', locations: 'Locations', inquire: 'Inquire here', talk: "Let's talk", nav: 'Main navigation', home: 'WOW Living home', open: 'Open menu', close: 'Close menu' }
+    : { sublet: 'Untermiete', locations: 'Standorte', inquire: 'Hier anfragen', talk: "Let's talk", nav: 'Hauptnavigation', home: 'WOW Living Startseite', open: 'Menü öffnen', close: 'Menü schließen' }
   const pathname = usePathname()
-  const home = pathname === '/' || homeExperience
   const [locationsOpen, setLocationsOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
-  const locationRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   const expandedRef = useRef(184)
   const [scrolled, setScrolled] = useState(false)
   const [spacer, setSpacer] = useState(0)
-  const highlightServiced = /^\/serviced-apartments\/[^/]+$/.test(pathname)
+  const highlightServiced = pathname === '/serviced-apartments' || pathname.startsWith('/serviced-apartments/')
 
   useEffect(() => {
-    if (!home) return
     const el = headerRef.current
     if (!el) return
     const remember = (height: number) => {
@@ -51,7 +42,11 @@ export function WowHeader({
       expandedRef.current = height
       setSpacer((current) => (current === height ? current : height))
     }
+    const publishBar = () => {
+      document.documentElement.style.setProperty('--header-bar', `${el.offsetHeight}px`)
+    }
     const measure = () => {
+      publishBar()
       if (el.classList.contains('is-scrolled')) return
       remember(el.offsetHeight)
     }
@@ -73,10 +68,9 @@ export function WowHeader({
       observer.disconnect()
       window.removeEventListener('resize', onResize)
     }
-  }, [home])
+  }, [])
 
   useEffect(() => {
-    if (!home) return
     let last = window.scrollY
     let upward = 0
     let downward = 0
@@ -110,7 +104,13 @@ export function WowHeader({
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [home])
+  }, [pathname])
+
+  useEffect(() => {
+    setMenuOpen(false)
+    setLocationsOpen(false)
+    setScrolled(window.scrollY > 20)
+  }, [pathname])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -148,48 +148,44 @@ export function WowHeader({
         <feColorMatrix type="matrix" values="0 0 0 0 0.98039 0 0 0 0 0.94118 0 0 0 0 0.52157 0 0 0 1 0" />
       </filter>
     </svg>
-    <header ref={headerRef} className={`site-header ${home ? 'site-header--home' : 'site-header--inner'}${home && scrolled ? ' is-scrolled' : ''}`}>
+    <header ref={headerRef} className={`site-header site-header--home${scrolled ? ' is-scrolled' : ''}`}>
       <div className="header-main">
-        <Link href={brandHref} className="brand-mark" aria-label="WOW Living Startseite">
+        <Link href="/" className="brand-mark" aria-label={labels.home}>
           <Image src="/images/wow-logo.png" alt="WOW Living" width={64} height={35} priority />
         </Link>
-        <nav className="primary-nav" aria-label="Hauptnavigation">
+        <nav className="primary-nav" aria-label={labels.nav}>
           <Link className="nav-link nav-link--extra" href="/business-apartment">Business Apartments</Link>
-          <div className="nav-location-wrap" data-locations="" ref={locationRef}>
-            <ServicedApartmentsTrigger open={locationsOpen} active={highlightServiced} onClick={() => setLocationsOpen((open) => !open)} />
-            {!home && <LocationDropdown open={locationsOpen} onNavigate={() => setLocationsOpen(false)} />}
+          <div className="nav-location-wrap" data-locations="">
+            <ServicedApartmentsTrigger active={highlightServiced} />
           </div>
-          <Link className="nav-link nav-link--extra" href="/untermiete">Untermiete</Link>
+          <Link className="nav-link nav-link--extra" href="/untermiete">{labels.sublet}</Link>
         </nav>
         <div className={`header-actions${menuOpen ? ' is-open' : ''}`} ref={menuRef}>
           <HamburgerMenu open={menuOpen} />
-          <button className="hamburger" type="button" aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          <button className="hamburger" type="button" aria-label={menuOpen ? labels.close : labels.open} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
             <MenuIcon />
           </button>
         </div>
-        {home && (
-          <div className="header-quick">
-            <div className="header-quick-anchor" data-locations="">
-              <div className="header-quick-links">
-                <button className="quick-link" type="button" aria-expanded={locationsOpen} aria-controls="location-menu" onClick={() => setLocationsOpen((open) => !open)}>
-                  <Chevron />Standorte
-                </button>
-                <Link className="quick-link" href="/contact">Hier anfragen</Link>
-              </div>
-              <LocationDropdown open={locationsOpen} onNavigate={() => setLocationsOpen(false)} />
+        <div className="header-quick">
+          <div className="header-quick-anchor" data-locations="">
+            <div className="header-quick-links">
+              <button className="quick-link" type="button" aria-expanded={locationsOpen} aria-controls="location-menu" onClick={() => setLocationsOpen((open) => !open)}>
+                <Chevron />{labels.locations}
+              </button>
+              <Link className="quick-link quick-link--inquire" href="/contact">
+                <span className="inquire-rest">{labels.inquire}</span>
+                <span className="inquire-talk">{labels.talk}</span>
+              </Link>
             </div>
+            <LocationDropdown copy={english ? 'en' : 'de'} open={locationsOpen} onNavigate={() => setLocationsOpen(false)} />
           </div>
-        )}
-      </div>
-      {activeCity && <CityNavigation activeCity={activeCity} />}
-      {filters}
-      {home && (
-        <div className="header-phone-row">
-          <PhoneContactTab />
         </div>
-      )}
+      </div>
+      <div className="header-phone-row">
+        <PhoneContactTab />
+      </div>
     </header>
-    {home && <div className="home-header-spacer" style={spacer ? { height: spacer } : undefined} aria-hidden="true" />}
+    <div className="home-header-spacer" style={spacer ? { height: spacer } : undefined} aria-hidden="true" />
     </>
   )
 }

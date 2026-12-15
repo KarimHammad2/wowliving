@@ -3,12 +3,10 @@ import { FAQSection } from './faq-section'
 import { TeamBanner } from './team-banner'
 import { WowButton } from './wow-button'
 import { WowFooter } from './wow-footer'
-import { WowHeader } from './wow-header'
 
 export function WowFaq() {
   return (
     <>
-      <WowHeader />
       <main className="wow-container inner-main">
         <section className="faq-page-hero photo-frame">
           <Image src="/images/faq-hero.jpg" alt="Essbereich in einem WOW Living Apartment" fill priority sizes="(max-width: 800px) 92vw, 1440px" style={{ objectPosition: 'center 60%' }} />

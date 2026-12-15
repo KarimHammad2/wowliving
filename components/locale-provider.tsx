@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
-type Language = 'DE' | 'EN'
+export type Language = 'DE' | 'EN'
 
 const LocaleContext = createContext<{
   language: Language

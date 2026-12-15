@@ -1,7 +1,9 @@
 import Link from 'next/link'
-import { footerGroups } from '@/lib/site'
+import type { ReactNode } from 'react'
+import { footerGroups, footerGroupsEn } from '@/lib/site'
 import { FooterMeta } from './footer-meta'
 import { SocialIcon } from './hamburger-menu'
+import type { Language } from './locale-provider'
 
 function FooterIllustration() {
   return (
@@ -14,12 +16,24 @@ function FooterIllustration() {
   )
 }
 
-export function WowFooter() {
+export function WowFooter({
+  copy = 'de',
+  onLanguageChange,
+  headline,
+  actionLabel,
+}: {
+  copy?: 'de' | 'en'
+  onLanguageChange?: (language: Language) => void
+  headline?: ReactNode
+  actionLabel?: string
+}) {
+  const groups = copy === 'en' ? footerGroupsEn : footerGroups
+  const inquire = actionLabel ?? (copy === 'en' ? 'Inquire here' : 'Hier anfragen')
   return (
     <div className="site-footer">
       <footer className="wow-footer">
         <div className="footer-links">
-          {footerGroups.map((group, index) => (
+          {groups.map((group, index) => (
             <div className={`footer-link-group footer-link-group--${index}`} key={group[0][0]}>
               {group.map(([label, href]) => <Link href={href} key={label}>{label}</Link>)}
             </div>
@@ -32,12 +46,12 @@ export function WowFooter() {
           </div>
         </div>
         <div className="footer-cta">
-          <h2>Let’s start<br />something<br />great.</h2>
-          <Link className="outline-button outline-button--mauve" href="/contact">Hier anfragen</Link>
+          <h2>{headline ?? <>Let’s start<br />something<br />great.</>}</h2>
+          <Link className="outline-button outline-button--mauve" href="/contact">{inquire}</Link>
         </div>
         <FooterIllustration />
       </footer>
-      <FooterMeta />
+      <FooterMeta language={onLanguageChange ? (copy === 'en' ? 'EN' : 'DE') : undefined} onLanguageChange={onLanguageChange} />
     </div>
   )
 }

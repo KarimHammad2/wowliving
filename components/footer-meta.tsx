@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useLocale } from './locale-provider'
+import { useLocale, type Language } from './locale-provider'
 
 const copy = {
   DE: {
@@ -18,9 +18,14 @@ const copy = {
   },
 } as const
 
-export function FooterMeta() {
-  const { language, setLanguage } = useLocale()
+export function FooterMeta({ language: languageProp, onLanguageChange }: { language?: Language; onLanguageChange?: (language: Language) => void }) {
+  const { language: contextLanguage, setLanguage } = useLocale()
+  const language = languageProp ?? contextLanguage
   const labels = copy[language]
+  const choose = (item: Language) => {
+    setLanguage(item)
+    onLanguageChange?.(item)
+  }
 
   return (
     <div className="footer-meta">
@@ -49,7 +54,7 @@ export function FooterMeta() {
           {(['DE', 'EN'] as const).map((item, index) => (
             <span key={item}>
               {index > 0 && <span aria-hidden="true"> | </span>}
-              <button type="button" className={language === item ? 'active' : ''} aria-pressed={language === item} onClick={() => setLanguage(item)}>
+              <button type="button" className={language === item ? 'active' : ''} aria-pressed={language === item} onClick={() => choose(item)}>
                 {item}
               </button>
             </span>

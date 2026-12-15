@@ -1,17 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { InquiryPage } from '@/components/inquiry-page'
 import { WowInfoPage } from '@/components/wow-info-page'
+import { WowWhatIs } from '@/components/wow-what-is'
 
 const infoPages = {
-  about: 'Über uns',
-  concept: 'Konzept',
-  partner: 'Partner up',
-  philosophy: 'Philosophie',
-  contact: 'Kontakt',
-  'business-apartment': 'Business Apartment',
-  untermiete: 'Untermiete',
-  podcast: 'Living in a Podcast',
-  news: 'News',
+  contact: 'Inquire here',
   'what-is-serviced-apartment': 'Was ist ein Serviced Apartment?',
   impressum: 'Impressum',
   agb: 'AGB',
@@ -31,5 +25,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const title = infoPages[slug as keyof typeof infoPages]
   if (!title) notFound()
-  return <WowInfoPage title={title} isContact={slug === 'contact'} />
+  if (slug === 'contact') return <InquiryPage />
+  if (slug === 'what-is-serviced-apartment') return <WowWhatIs />
+  return <WowInfoPage title={title} />
 }

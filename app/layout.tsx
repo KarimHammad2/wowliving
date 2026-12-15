@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { LocaleProvider } from '@/components/locale-provider'
+import { WowHeader } from '@/components/wow-header'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -12,10 +13,11 @@ export const metadata: Metadata = {
   generator: 'Built for Wowliving',
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon.ico?v=2', sizes: 'any' },
+      { url: '/icon-32.png?v=2', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-192.png?v=2', type: 'image/png', sizes: '192x192' },
     ],
-    apple: '/apple-touch-icon.png',
+    apple: '/apple-touch-icon.png?v=2',
   },
 }
 
@@ -32,7 +34,10 @@ export default function RootLayout({
   return (
     <html lang="de" className="bg-background">
       <body className="antialiased font-sans">
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>
+          <WowHeader />
+          {children}
+        </LocaleProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

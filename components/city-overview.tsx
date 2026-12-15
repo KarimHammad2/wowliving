@@ -3,8 +3,8 @@ import { cityNameFromSlug, cityPageContent } from '@/lib/site'
 import { CityInformationPanel } from './city-information-panel'
 import { TeamBanner } from './team-banner'
 import { WowButton } from './wow-button'
+import { CityNavigation } from './city-navigation'
 import { WowFooter } from './wow-footer'
-import { WowHeader } from './wow-header'
 
 export function CityOverview({ slug }: { slug: string }) {
   const cityName = cityNameFromSlug(slug)
@@ -13,8 +13,8 @@ export function CityOverview({ slug }: { slug: string }) {
 
   return (
     <>
-      <WowHeader activeCity={cityName} />
       <main className="wow-container inner-main">
+        <CityNavigation activeCity={cityName} />
         {content.heroImage && (
           <div className="city-photo photo-frame">
             <Image

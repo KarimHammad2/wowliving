@@ -1,35 +1,27 @@
 'use client'
 
 import Link from 'next/link'
-import { cityPath } from '@/lib/site'
+import { cityDisplayName, cityPath } from '@/lib/site'
 
 const menuCities = ['Zürich', 'Zug', 'Basel', 'Schwyz', 'Luzern', 'Solothurn'] as const
 
-export function LocationDropdown({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
+export function LocationDropdown({ open, onNavigate, copy = 'de' }: { open: boolean; onNavigate: () => void; copy?: 'de' | 'en' }) {
   if (!open) return null
   return (
-    <div className="location-menu" id="location-menu" role="menu">
+    <div className="location-menu" id="location-menu" role="menu" translate="no">
       {menuCities.map((city) => (
         <Link role="menuitem" key={city} href={cityPath(city)} onClick={onNavigate}>
-          {city}
+          {cityDisplayName(city, copy === 'en' ? 'EN' : 'DE')}
         </Link>
       ))}
     </div>
   )
 }
 
-export function ServicedApartmentsTrigger({
-  open,
-  active,
-  onClick,
-}: {
-  open: boolean
-  active?: boolean
-  onClick: () => void
-}) {
+export function ServicedApartmentsTrigger({ active }: { active?: boolean }) {
   return (
-    <button className={`nav-link ${active ? 'is-active' : ''}`} type="button" aria-expanded={open} aria-controls="location-menu" onClick={onClick}>
+    <Link className={`nav-link ${active ? 'is-active' : ''}`} href="/serviced-apartments">
       Serviced Apartments
-    </button>
+    </Link>
   )
 }

@@ -3,12 +3,10 @@ import { FeaturedApartmentGrid } from './featured-apartment-grid'
 import { IncludedServices } from './included-services'
 import { WorkTogetherSection } from './work-together-section'
 import { WowFooter } from './wow-footer'
-import { WowHeader } from './wow-header'
 
 export function WowHome() {
   return (
     <>
-      <WowHeader />
       <main className="wow-container home-main">
         <HeroBanner
           src="/images/hero-home.jpg"
