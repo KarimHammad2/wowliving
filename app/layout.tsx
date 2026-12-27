@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { LocaleProvider } from '@/components/locale-provider'
+import { MobileContact } from '@/components/mobile-contact'
 import { WowHeader } from '@/components/wow-header'
 import './globals.css'
 
@@ -40,6 +41,7 @@ export default function RootLayout({
         <LocaleProvider>
           <WowHeader />
           {children}
+          <MobileContact />
         </LocaleProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

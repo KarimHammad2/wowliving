@@ -57,14 +57,15 @@ export function SayHelloPage() {
     <>
       <main className="sayhello-main">
         <div className="sayhello-hero photo-frame">
-          <Image src="/images/contact-hero.jpg" alt={copy.heroAlt} fill priority sizes="(max-width: 800px) 92vw, 1580px" />
+          <Image src="/images/contact-hero.jpg" alt={copy.heroAlt} fill priority sizes="(max-width: 700px) 92vw, 1580px" />
         </div>
+
+        <h1>
+          {copy.title} <span>{copy.titleAccent}</span>
+        </h1>
 
         <div className="sayhello-stage">
           <div className="sayhello-intro">
-            <h1>
-              {copy.title} <span>{copy.titleAccent}</span>
-            </h1>
             <ul className="sayhello-facts">
               <li>
                 <PinIcon />
@@ -101,6 +102,7 @@ export function SayHelloPage() {
             </div>
           </div>
 
+          <div className="sayhello-form-col">
           <section className="sayhello-card" aria-labelledby="say-hello-heading">
             <h2 id="say-hello-heading">{copy.heading}</h2>
             {sent ? (
@@ -121,6 +123,7 @@ export function SayHelloPage() {
                   {copy.options.map((option) => (
                     <label key={option.value} className="sayhello-option">
                       <input type="radio" name="subject" value={option.value} />
+                      <span className="sayhello-radio" aria-hidden="true" />
                       <span>{option.label}</span>
                     </label>
                   ))}
@@ -140,6 +143,7 @@ export function SayHelloPage() {
               </form>
             )}
           </section>
+          </div>
         </div>
 
         <div className="sayhello-sofa photo-frame">

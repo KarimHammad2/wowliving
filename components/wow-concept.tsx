@@ -67,9 +67,9 @@ function ConceptFilm({ title, videoId }: { title: string; videoId: string }) {
       ) : (
         <button type="button" className="concept-film-play" onClick={() => setPlaying(true)} aria-label={title}>
           <img src="/images/concept-video.jpg" alt="" />
-          <span className="concept-film-icon" aria-hidden="true">
-            <span />
-          </span>
+          <svg className="concept-film-icon" viewBox="0 0 86.622 86.622" aria-hidden="true">
+            <path d="M43.311 0a43.311 43.311 0 1 0 43.314 43.311A43.331 43.331 0 0 0 43.311 0Zm-8.662 62.8V23.825l25.986 19.486Z" />
+          </svg>
         </button>
       )}
     </div>
