@@ -99,7 +99,7 @@ export const philosophyCopy = {
         wide: true,
       },
     ],
-    team: '',
+    team: 'Learn more about our team',
     navSublet: 'Subletting',
     navInquire: 'Start Request',
     footerTitle: ['Get your', 'personal WOW', 'offer.'],

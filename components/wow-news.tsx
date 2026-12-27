@@ -27,7 +27,7 @@ export function WowNews() {
               <iframe
                 src={post.src}
                 height={post.height}
-                width={504}
+                width="100%"
                 title="Eingebetteter Beitrag"
                 allowFullScreen
                 loading={index === 0 ? 'eager' : 'lazy'}

@@ -166,7 +166,6 @@ export function ApartmentFilters({
                 <label htmlFor={roomsId}>{labels.rooms}</label>
                 <span className="filter-select-wrap">
                   <select id={roomsId} value={rooms} onChange={(event) => setRooms(event.target.value)}>
-                    <option value="">{'\u00a0'}</option>
                     <option value="all">{labels.any}</option>
                     {roomOptions.map((room) => (
                       <option key={room} value={room}>{room}</option>
@@ -176,7 +175,7 @@ export function ApartmentFilters({
                 </span>
               </div>
               <div className="filter-actions">
-                <button className="filter-reset" type="button" onClick={() => setRooms('')}>{labels.reset}</button>
+                <button className="filter-reset" type="button" onClick={() => setRooms('all')}>{labels.reset}</button>
                 <button className="filter-apply" type="button" onClick={() => commit({ rooms })}>{labels.apply}</button>
               </div>
             </div>

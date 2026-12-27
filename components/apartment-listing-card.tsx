@@ -6,9 +6,20 @@ function formatRooms(rooms: number) {
   return Number.isInteger(rooms) ? String(rooms) : rooms.toFixed(1)
 }
 
-export function ApartmentListingCard({ apartment }: { apartment: Apartment }) {
+export function ApartmentListingCard({
+  apartment,
+  onHover,
+}: {
+  apartment: Apartment
+  onHover?: (id: string | null) => void
+}) {
   return (
-    <article className="listing-card">
+    <article
+      id={`listing-${apartment.id}`}
+      className="listing-card"
+      onMouseEnter={() => onHover?.(apartment.id)}
+      onMouseLeave={() => onHover?.(null)}
+    >
       <Link className="listing-card-link" href={apartmentPath(apartment)}>
         <span className="sr-only">{apartment.address}</span>
       </Link>

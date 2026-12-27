@@ -38,18 +38,18 @@ export function WowFooter({
               {group.map(([label, href]) => <Link href={href} key={label}>{label}</Link>)}
             </div>
           ))}
-          <div className="footer-social">
-            <a href="https://www.linkedin.com/company/wow-living-ag/" aria-label="LinkedIn" target="_blank" rel="nofollow noopener"><SocialIcon type="in" /></a>
-            <a href="mailto:mail@wowliving.ch" aria-label="E-Mail"><SocialIcon type="mail" /></a>
-            <a href="https://www.youtube.com/channel/UCUTrYP3RVQCM-b74wGOaVVA" aria-label="YouTube" target="_blank" rel="nofollow noopener"><SocialIcon type="youtube" /></a>
-            <a href="https://open.spotify.com/user/31smpi6muwirpdupdls2sazm3jdm" aria-label="Spotify" target="_blank" rel="nofollow noopener"><SocialIcon type="spotify" /></a>
-          </div>
         </div>
         <div className="footer-cta">
-          <h2>{headline ?? <>Let’s start<br />something<br />great.</>}</h2>
+          <h2>{headline ?? 'Let’s start something great.'}</h2>
           <Link className="outline-button outline-button--mauve" href="/contact">{inquire}</Link>
         </div>
         <FooterIllustration />
+        <div className="footer-social">
+          <a href="https://www.linkedin.com/company/wow-living-ag/" aria-label="LinkedIn" target="_blank" rel="nofollow noopener"><SocialIcon type="in" /></a>
+          <a href="mailto:mail@wowliving.ch" aria-label="E-Mail"><SocialIcon type="mail" /></a>
+          <a href="https://www.youtube.com/channel/UCUTrYP3RVQCM-b74wGOaVVA" aria-label="YouTube" target="_blank" rel="nofollow noopener"><SocialIcon type="youtube" /></a>
+          <a href="https://open.spotify.com/user/31smpi6muwirpdupdls2sazm3jdm" aria-label="Spotify" target="_blank" rel="nofollow noopener"><SocialIcon type="spotify" /></a>
+        </div>
       </footer>
       <FooterMeta language={onLanguageChange ? (copy === 'en' ? 'EN' : 'DE') : undefined} onLanguageChange={onLanguageChange} />
     </div>

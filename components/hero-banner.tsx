@@ -1,6 +1,9 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { useLocale } from './locale-provider'
 
 export function HeroBanner({
   src,
@@ -9,7 +12,7 @@ export function HeroBanner({
   action,
   className = 'home-hero',
   priority = false,
-  position = 'center 40%',
+  position = 'center',
 }: {
   src: string
   alt: string
@@ -33,14 +36,22 @@ export function HeroBanner({
 }
 
 export function ConceptBanner() {
+  const { language } = useLocale()
+  const english = language === 'EN'
+
   return (
     <HeroBanner
       className="concept-banner"
       src="/images/hero-concept.jpg"
-      alt="Gast im WOW Living Apartment am Fenster"
-      position="center 55%"
-      title={<h2>Für Menschen die zu lange bleiben, um in einem Hotel zu leben, und nicht lange genug für eine permanente Wohnung.</h2>}
-      action={{ href: '/concept', label: 'Konzept' }}
+      alt={english ? 'Guest in a WOW Living apartment by the window' : 'Gast im WOW Living Apartment am Fenster'}
+      title={
+        <h2>
+          {english
+            ? 'For people who stay too long to live in a hotel and not long enough for a permanent apartment.'
+            : 'Für Menschen die zu lange bleiben, um in einem Hotel zu leben, und nicht lange genug für eine permanente Wohnung.'}
+        </h2>
+      }
+      action={{ href: '/concept', label: english ? 'Concept' : 'Konzept' }}
     />
   )
 }

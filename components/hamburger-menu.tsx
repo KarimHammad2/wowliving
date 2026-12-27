@@ -33,13 +33,30 @@ export function SocialIcon({ type }: { type: 'in' | 'mail' | 'youtube' | 'spotif
   )
 }
 
+const menuPrimaryEn = [
+  ['About Us', '/about'],
+  ['concept', '/concept'],
+  ['Partner up', '/partner'],
+  ['philosophy', '/philosophy'],
+  ['contact', '/contact'],
+] as const
+
+const menuSecondaryEn = [
+  ['Serviced Apartments', '/serviced-apartments'],
+  ['Business Apartments', '/business-apartment'],
+  ['Sublet', '/untermiete'],
+] as const
+
 export function HamburgerMenu({ open }: { open: boolean }) {
   const { language, setLanguage } = useLocale()
+  const english = language === 'EN'
+  const primary = english ? menuPrimaryEn : menuPrimary
+  const secondary = english ? menuSecondaryEn : menuSecondary
   if (!open) return null
   return (
-    <nav className="floating-menu" aria-label="Weitere Navigation">
+    <nav className="floating-menu" aria-label={english ? 'More navigation' : 'Weitere Navigation'}>
       <div className="menu-top">
-        <div className="language-switch" role="group" aria-label="Sprache wählen">
+        <div className="language-switch" role="group" aria-label={english ? 'Choose language' : 'Sprache wählen'}>
           {(['DE', 'EN'] as const).map((item, index) => (
             <span key={item} className="language-option">
               {index > 0 && <span aria-hidden="true">|</span>}
@@ -51,11 +68,11 @@ export function HamburgerMenu({ open }: { open: boolean }) {
         </div>
       </div>
       <div className="menu-links menu-links--strong">
-        {menuPrimary.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
+        {primary.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
       </div>
       <div className="menu-divider" />
       <div className="menu-links">
-        {menuSecondary.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
+        {secondary.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
       </div>
       <div className="social-links">
         <a href="https://www.linkedin.com/" aria-label="LinkedIn"><SocialIcon type="in" /></a>

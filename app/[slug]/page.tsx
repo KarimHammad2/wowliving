@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { InquiryPage } from '@/components/inquiry-page'
-import { WowInfoPage } from '@/components/wow-info-page'
+import { WowAgbPage, WowImpressumPage } from '@/components/wow-legal-page'
 import { WowWhatIs } from '@/components/wow-what-is'
 
 const infoPages = {
@@ -27,5 +27,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
   if (!title) notFound()
   if (slug === 'contact') return <InquiryPage />
   if (slug === 'what-is-serviced-apartment') return <WowWhatIs />
-  return <WowInfoPage title={title} />
+  if (slug === 'impressum') return <WowImpressumPage />
+  if (slug === 'agb') return <WowAgbPage />
+  notFound()
 }

@@ -12,8 +12,8 @@ import { PhoneContactTab } from './phone-contact-tab'
 
 function MenuIcon() {
   return (
-    <svg width="36" height="22" viewBox="0 0 36 31" aria-hidden="true">
-      <path d="M0 0h36v3H0V0zm0 12.7h36v3H0v-3zm0 12.3h36v3H0v-3z" fill="currentColor" />
+    <svg width="36" height="31" viewBox="0 0 36 31" aria-hidden="true">
+      <path d="M0 0h36v3H0V0zm0 25h36v3H0v-3zm0-12.3h36v3H0v-3z" fill="currentColor" fillRule="evenodd" />
     </svg>
   )
 }
@@ -151,7 +151,7 @@ export function WowHeader() {
     <header ref={headerRef} className={`site-header site-header--home${scrolled ? ' is-scrolled' : ''}`}>
       <div className="header-main">
         <Link href="/" className="brand-mark" aria-label={labels.home}>
-          <Image src="/images/wow-logo.png" alt="WOW Living" width={64} height={35} priority />
+          <Image src="/images/wow-logo.svg" alt="WOW Living" width={96} height={53} priority unoptimized />
         </Link>
         <nav className="primary-nav" aria-label={labels.nav}>
           <Link className="nav-link nav-link--extra" href="/business-apartment">Business Apartments</Link>

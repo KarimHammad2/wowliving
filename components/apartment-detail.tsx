@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { apartmentDetail, type TravelMode } from '@/lib/apartment-detail'
 import type { Apartment } from '@/lib/site'
+import { ApartmentGallery, FloorPlanButton } from './apartment-gallery'
+import { GoogleMapCanvas } from './google-map-canvas'
 import { useLocale } from './locale-provider'
 import { WowFooter } from './wow-footer'
 
@@ -112,7 +113,7 @@ export function ApartmentDetail({ apartment }: { apartment: Apartment }) {
   return (
     <>
       <main className="wow-container home-main detail-main">
-        <h1 className="detail-title">Serviced Apartments {detail.city}</h1>
+        <h1 className="detail-title">Serviced Apartments <span>{detail.city}</span></h1>
 
         <section className="detail-hero">
           <article className="detail-card detail-summary">
@@ -133,19 +134,20 @@ export function ApartmentDetail({ apartment }: { apartment: Apartment }) {
             </div>
             <Link className="detail-enquire" href="/contact">{detail.enquire}</Link>
           </article>
-          <div className="detail-photo">
-            <Image src={apartment.images[0]} alt={detail.photoAlt} fill priority sizes="(max-width: 800px) 92vw, 52vw" />
-          </div>
+          <ApartmentGallery images={apartment.images} alt={detail.photoAlt} />
         </section>
 
         <section className="detail-pair">
-          <div className="detail-map" role="img" aria-label={detail.mapLabel}>
-            <Image src="/images/basel-map-reference.jpg" alt="" fill sizes="(max-width: 800px) 92vw, 46vw" />
-            <span className="detail-map-pin" aria-hidden="true" />
+          <div className="detail-map">
+            <GoogleMapCanvas
+              className="apartment-map-canvas"
+              markers={[{ id: apartment.id, title: apartment.address, address: apartment.address, city: apartment.city }]}
+              city={apartment.city}
+              zoom={14}
+              label={detail.mapLabel}
+            />
           </div>
-          <div className="detail-plan">
-            <Image src="/images/floor-plan.webp" alt={detail.floorPlanLabel} fill sizes="(max-width: 800px) 92vw, 46vw" />
-          </div>
+          <FloorPlanButton src="/images/floor-plan.webp" alt={detail.floorPlanLabel} />
         </section>
 
         <section className="detail-facts">

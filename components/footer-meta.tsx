@@ -48,12 +48,12 @@ export function FooterMeta({ language: languageProp, onLanguageChange }: { langu
           <span aria-hidden="true">|</span>{' '}
           <Link href="/impressum">{labels.notice}</Link>{' '}
           <span aria-hidden="true">|</span>{' '}
-          <Link href="/agb">{labels.terms}</Link>
+          <Link href="/serviced-apartments-agb">{labels.terms}</Link>
         </p>
         <div className="footer-meta-lang" role="group" aria-label={labels.lang}>
           {(['DE', 'EN'] as const).map((item, index) => (
-            <span key={item}>
-              {index > 0 && <span aria-hidden="true"> | </span>}
+            <span className="footer-meta-lang-item" key={item}>
+              {index > 0 && <span className="footer-meta-lang-sep" aria-hidden="true">|</span>}
               <button type="button" className={language === item ? 'active' : ''} aria-pressed={language === item} onClick={() => choose(item)}>
                 {item}
               </button>

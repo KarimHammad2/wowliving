@@ -1,12 +1,12 @@
 'use client'
 
 import Image from 'next/image'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { inquiryCopy, inquiryLocations, inquiryProperties } from '@/lib/inquiry'
 import { useLocale } from './locale-provider'
 import { WowFooter } from './wow-footer'
 
-const captchaAnswer = 10
+const captchaAnswer = 5
 
 function PhoneIcon() {
   return (
@@ -26,6 +26,24 @@ export function InquiryPage() {
   const [sent, setSent] = useState(false)
   const copy = inquiryCopy[language]
   const locale = language === 'EN' ? 'en' : 'de'
+
+  useEffect(() => {
+    const syncPhoneTab = () => {
+      const hero = document.querySelector('.inquiry-hero')
+      const header = document.querySelector('header')
+      if (!hero || !header) return
+      const passed = hero.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom + 24
+      document.body.classList.toggle('inquiry-hero-passed', passed)
+    }
+    syncPhoneTab()
+    window.addEventListener('scroll', syncPhoneTab, { passive: true })
+    window.addEventListener('resize', syncPhoneTab)
+    return () => {
+      window.removeEventListener('scroll', syncPhoneTab)
+      window.removeEventListener('resize', syncPhoneTab)
+      document.body.classList.remove('inquiry-hero-passed')
+    }
+  }, [])
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -48,21 +66,23 @@ export function InquiryPage() {
     <>
       <main className="wow-container home-main inquiry-page">
         <section className="inquiry-hero">
-          <a className="inquiry-phone" href="tel:+41415523333">{copy.phone}</a>
           <div className="inquiry-photo">
             <Image className="inquiry-photo-img" src="/images/inquiry-hero.jpg" alt="" fill priority sizes="(max-width: 800px) 92vw, 1380px" />
             <a className="inquiry-callout" href="tel:+41415523333">
               <span>
                 <strong>{copy.callTitle}</strong>
-                <span>{copy.callText}</span>
+                <span>
+                  {copy.callText.replace(/\s*\+41 41 552 33 33$/, '')}{' '}
+                  <span className="phone-nowrap">+41 41 552 33 33</span>
+                </span>
               </span>
               <PhoneIcon />
             </a>
           </div>
         </section>
 
+        <h1 className="inquiry-title">{copy.title} <span>{copy.titleAccent}</span></h1>
         <section className="inquiry-copy" aria-label={copy.title}>
-          <h1>{copy.title} <span>{copy.titleAccent}</span></h1>
           {sent ? (
             <div className="inquiry-success" role="status">
               <h2>{copy.successTitle}</h2>
@@ -118,7 +138,7 @@ export function InquiryPage() {
               </label>
               <div className="inquiry-field">
                 <label htmlFor="comment">{copy.comment}</label>
-                <textarea id="comment" name="comment" rows={1} />
+                <textarea id="comment" name="comment" rows={2} />
               </div>
               <div className={`inquiry-security${errors.captcha ? ' is-invalid' : ''}`}>
                 <label htmlFor="captcha">

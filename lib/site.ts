@@ -40,47 +40,87 @@ export type IncludedService = {
   description: string
 }
 
-export const includedServices: Record<string, IncludedService> = {
-  'Zweiwöchentliche Reinigung': {
-    label: 'Zweiwöchentliche Reinigung',
-    description: 'Jede zweite Wochen kümmert sich unser Reinigungsteam um Deine Wohnung.',
+export const includedServices: Record<'DE' | 'EN', Record<string, IncludedService>> = {
+  DE: {
+    'Zweiwöchentliche Reinigung': {
+      label: 'Zweiwöchentliche Reinigung',
+      description: 'Jede zweite Wochen kümmert sich unser Reinigungsteam um Deine Wohnung.',
+    },
+    'Inkl. Nebenkosten': {
+      label: 'Inkl. Nebenkosten',
+      description: 'Die Kosten für die Hauswartung, den Lift, den Strom und das Wasser sind im Preis inkludiert.',
+    },
+    'Komplett möbliert': {
+      label: 'Komplett möbliert',
+      description: 'Komplett heisst für uns alles vom Bett oder der Kaffeemaschine über die Bettwäsche bis zum Kochtopf.',
+    },
+    '24/7 Check In': {
+      label: '24/7 Check In',
+      description:
+        'Wir bieten Dir an all unseren Standorten die Möglichkeit auf ein Self-Check In. Am nächsten Arbeitstag besuchen wir Dich persönlich, um alle Deine Fragen zu beantworten.',
+    },
+    'Digitaler WOW Guide': {
+      label: 'Digitaler WOW Guide',
+      description:
+        'Fragen zum Recycling oder der Waschordnung? Check unseren WOW Guide, dort findest Du alle relevanten Informationen rund um Dein Apartment.',
+    },
+    'Sonos System': {
+      label: 'Sonos System',
+      description:
+        'Eine gute Soundanlage darf in Deinem Serviced Apartment nicht fehlen. Mit unseren Playlisten garantieren wir Dir groovige Stunden.',
+    },
+    'Flexibler Mietvertrag': {
+      label: 'Flexibler Mietvertrag',
+      description:
+        'Mit einer Kündigungsfrist von lediglich 30 Tagen bieten wir Dir ein flexibles Mietmodell. Damit Dein Mietvertrag so flexibel ist wie Dein Leben.',
+    },
+    'Wifi & TV': {
+      label: 'Wifi & TV',
+      description:
+        'Unsere Apartments verfügen alle über eine High-Speed Internetleitung, perfekt für Home-Office oder den nächsten Netflix-Marathon.',
+    },
+    'Anmeldung möglich': {
+      label: 'Anmeldung möglich',
+      description: '',
+    },
   },
-  'Inkl. Nebenkosten': {
-    label: 'Inkl. Nebenkosten',
-    description: 'Die Kosten für die Hauswartung, den Lift, den Strom und das Wasser sind im Preis inkludiert.',
-  },
-  'Komplett möbliert': {
-    label: 'Komplett möbliert',
-    description: 'Komplett heisst für uns alles vom Bett oder der Kaffeemaschine über die Bettwäsche bis zum Kochtopf.',
-  },
-  '24/7 Check In': {
-    label: '24/7 Check In',
-    description:
-      'Wir bieten Dir an all unseren Standorten die Möglichkeit auf ein Self-Check In. Am nächsten Arbeitstag besuchen wir Dich persönlich, um alle Deine Fragen zu beantworten.',
-  },
-  'Digitaler WOW Guide': {
-    label: 'Digitaler WOW Guide',
-    description:
-      'Fragen zum Recycling oder der Waschordnung? Check unseren WOW Guide, dort findest Du alle relevanten Informationen rund um Dein Apartment.',
-  },
-  'Sonos System': {
-    label: 'Sonos System',
-    description:
-      'Eine gute Soundanlage darf in Deinem Serviced Apartment nicht fehlen. Mit unseren Playlisten garantieren wir Dir groovige Stunden.',
-  },
-  'Flexibler Mietvertrag': {
-    label: 'Flexibler Mietvertrag',
-    description:
-      'Mit einer Kündigungsfrist von lediglich 30 Tagen bieten wir Dir ein flexibles Mietmodell. Damit Dein Mietvertrag so flexibel ist wie Dein Leben.',
-  },
-  'Wifi & TV': {
-    label: 'Wifi & TV',
-    description:
-      'Unsere Apartments verfügen alle über eine High-Speed Internetleitung, perfekt für Home-Office oder den nächsten Netflix-Marathon.',
-  },
-  'Anmeldung möglich': {
-    label: 'Anmeldung möglich',
-    description: '',
+  EN: {
+    'Zweiwöchentliche Reinigung': {
+      label: 'Bi-weekly cleaning',
+      description: 'Our cleaning team takes care of your apartment every other week. The cleaning includes the floors, the kitchen surfaces and the bathroom.',
+    },
+    'Inkl. Nebenkosten': {
+      label: 'Additional costs incl.',
+      description: 'The costs for house maintenance, the lift, electricity and water are included in the price.',
+    },
+    'Komplett möbliert': {
+      label: 'Fully furnished',
+      description: 'Fully furnished means everything from the bed or the coffee machine to the bed linen and the dishes.',
+    },
+    '24/7 Check In': {
+      label: '24/7 Check In',
+      description: 'We offer you the option of a self-check-in at all of our locations. We will visit you personally the next working day to answer all your questions.',
+    },
+    'Digitaler WOW Guide': {
+      label: 'Digital WOW Guide',
+      description: 'Questions about recycling or washing regulations? Check our WOW Guide, there you will find all relevant information about your apartment.',
+    },
+    'Sonos System': {
+      label: 'Sonos System',
+      description: 'Of course, music should not be missing in your serviced apartment, with our playlists we guarantee you groovy hours.',
+    },
+    'Flexibler Mietvertrag': {
+      label: 'Flexible rental contract',
+      description: 'With a notice period of just 30 days, we offer you a flexible rental model. So that your rental contract is as flexible as your life.',
+    },
+    'Wifi & TV': {
+      label: 'Wifi & TV',
+      description: 'Our apartments all have a high-speed internet connection, perfect for home office or the next Netflix marathon.',
+    },
+    'Anmeldung möglich': {
+      label: 'Registration possible',
+      description: '',
+    },
   },
 }
 
@@ -130,7 +170,6 @@ export const footerGroups = [
     ['Serviced Apartments', '/serviced-apartments'],
     ['Business Apartments', '/business-apartment'],
     ['Untermiete', '/untermiete'],
-    ['Q&A', '/faq'],
   ],
   [
     ['Living in a Podcast', '/podcast'],

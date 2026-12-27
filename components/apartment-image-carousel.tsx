@@ -8,29 +8,40 @@ export function ApartmentImageCarousel({
   images,
   alt,
   sizes,
+  index: indexProp,
+  onIndexChange,
+  onImageClick,
 }: {
   images: string[]
   alt: string
   sizes: string
+  index?: number
+  onIndexChange?: (index: number) => void
+  onImageClick?: () => void
 }) {
-  const [index, setIndex] = useState(0)
+  const [internal, setInternal] = useState(0)
+  const index = indexProp ?? internal
   const count = images.length
   const current = images[index] ?? images[0]
   function step(delta: number) {
     if (count < 2) return
-    setIndex((value) => (value + delta + count) % count)
+    const next = (index + delta + count) % count
+    onIndexChange?.(next)
+    if (indexProp === undefined) setInternal(next)
   }
   return (
     <>
-      <Image src={current} alt={alt} fill sizes={sizes} />
-      <div className="card-arrows">
-        <button type="button" aria-label="Vorheriges Bild" disabled={count < 2} onClick={(event) => { event.preventDefault(); event.stopPropagation(); step(-1) }}>
-          <Arrow direction="left" />
-        </button>
-        <button type="button" aria-label="Nächstes Bild" disabled={count < 2} onClick={(event) => { event.preventDefault(); event.stopPropagation(); step(1) }}>
-          <Arrow direction="right" />
-        </button>
-      </div>
+      <Image src={current} alt={alt} fill sizes={sizes} onClick={onImageClick} />
+      {count > 1 ? (
+        <div className="card-arrows">
+          <button type="button" aria-label="Vorheriges Bild" onClick={(event) => { event.preventDefault(); event.stopPropagation(); step(-1) }}>
+            <Arrow direction="left" />
+          </button>
+          <button type="button" aria-label="Nächstes Bild" onClick={(event) => { event.preventDefault(); event.stopPropagation(); step(1) }}>
+            <Arrow direction="right" />
+          </button>
+        </div>
+      ) : null}
     </>
   )
 }

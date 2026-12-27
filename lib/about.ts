@@ -24,7 +24,7 @@ export const aboutCopy = {
       ['6', 'Städte'],
       ['Gegründet', '2020'],
     ],
-    love: 'We love our job. That’s why you will love us!',
+    love: ['We love our job.', 'That’s why you will love us!'],
     team: 'Team',
     quoteName: 'Michael Jordan',
     quoteIntro:
@@ -48,7 +48,7 @@ export const aboutCopy = {
       ['6', 'Cities'],
       ['Founded', '2020'],
     ],
-    love: 'We love our job. That’s why you will love us!',
+    love: ['We love our job.', 'That’s why you will love us!'],
     team: 'Team',
     quoteName: 'Michael Jordan',
     quoteIntro:

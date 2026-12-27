@@ -23,9 +23,9 @@ function AboutFilm({ title }: { title: string }) {
       ) : (
         <button type="button" className="about-film-play" onClick={() => setPlaying(true)} aria-label={title}>
           <img src="/images/about/video.jpg" alt="" />
-          <span className="about-film-icon" aria-hidden="true">
-            <span />
-          </span>
+          <svg className="about-film-icon" viewBox="0 0 86.622 86.622" aria-hidden="true">
+            <path d="M43.311 0a43.311 43.311 0 1 0 43.314 43.311A43.331 43.331 0 0 0 43.311 0Zm-8.662 62.8V23.825l25.986 19.486Z" />
+          </svg>
         </button>
       )}
     </div>
@@ -38,65 +38,68 @@ export function WowAbout() {
   const locale = language === 'EN' ? 'en' : 'de'
 
   return (
-    <>
-      <main className="wow-container inner-main about-main">
-        <section className="about-hero photo-frame">
-          <Image src="/images/about/hero.jpg" alt={copy.heroAlt} fill priority sizes="(max-width: 800px) 92vw, 1380px" />
-        </section>
+    <main className="about-main">
+      <section className="about-hero photo-frame">
+        <Image src="/images/about/hero.jpg" alt={copy.heroAlt} fill priority sizes="(max-width: 800px) 92vw, 1580px" />
+      </section>
 
-        <h1>{copy.title}</h1>
-        <p className="about-lead">{copy.lead}</p>
+      <h1>{copy.title}</h1>
+      <p className="about-lead">{copy.lead}</p>
 
-        <ul className="about-stats">
-          {copy.stats.map(([value, label]) => (
-            <li key={label}>
-              <span>{value}</span>
-              {label}
-            </li>
-          ))}
-        </ul>
+      <ul className="about-stats">
+        {copy.stats.map(([value, label]) => (
+          <li key={label}>
+            {value} {label}
+          </li>
+        ))}
+      </ul>
 
-        <section className="about-stairs photo-frame">
-          <Image src="/images/about/stairs.jpg" alt={copy.stairsAlt} fill sizes="(max-width: 800px) 92vw, 1380px" style={{ objectPosition: 'center 62%' }} />
-          <p>{copy.love}</p>
-        </section>
+      <section className="about-stairs photo-frame">
+        <Image src="/images/about/stairs.jpg" alt={copy.stairsAlt} fill sizes="(max-width: 800px) 92vw, 1580px" />
+        <p>
+          {copy.love[0]}
+          <br />
+          {copy.love[1]}
+        </p>
+      </section>
 
-        <h2>{copy.team}</h2>
-        <ul className="about-team">
-          {team.map((person) => (
-            <li className="about-person photo-frame" key={person.name}>
-              <Image src={person.image} alt={person.name} fill sizes="(max-width: 800px) 92vw, 680px" style={{ objectPosition: 'center 18%' }} />
-              <div className="about-person-copy">
-                <h3>{person.name}</h3>
-                {person.role.split('\n').map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
+      <h2>{copy.team}</h2>
+      <ul className="about-team">
+        {team.map((person) => (
+          <li className="about-person photo-frame" key={person.name}>
+            <Image src={person.image} alt={person.name} fill sizes="(max-width: 800px) 92vw, 780px" />
+            <div className="about-person-copy">
+              <h3>{person.name}</h3>
+              {person.role.split('\n').map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
 
-        <section className="about-quote">
-          <p>
-            <strong>{copy.quoteName}</strong>
-          </p>
-          <p>{copy.quoteIntro}</p>
-          <p>
-            <strong>{copy.quote}</strong>
-          </p>
-          <p>
-            {copy.quoteBody}
-            <a href="mailto:mail@wowliving.ch?subject=Spontanbewerbung">{copy.quoteApply}</a>
-            {copy.quoteAfter}
-          </p>
-        </section>
+      <section className="about-quote">
+        <p>
+          <strong>{copy.quoteName}</strong>
+        </p>
+        <p>{copy.quoteIntro}</p>
+        <p>
+          <strong>{copy.quote}</strong>
+        </p>
+        <p>
+          {copy.quoteBody}
+          {copy.quoteApply}
+          {copy.quoteAfter}
+        </p>
+      </section>
 
-        <h2>{copy.why}</h2>
-        <AboutFilm title={copy.film} />
-        <Link className="about-philosophy" href="/philosophy">{copy.philosophy}</Link>
+      <h2>{copy.why}</h2>
+      <AboutFilm title={copy.film} />
+      <Link className="about-philosophy" href="/philosophy">
+        {copy.philosophy}
+      </Link>
 
-        <WowFooter copy={locale} />
-      </main>
-    </>
+      <WowFooter copy={locale} />
+    </main>
   )
 }

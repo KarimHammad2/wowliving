@@ -37,12 +37,13 @@ export function WowListings({
   const { language } = useLocale()
   const [filters, setFilters] = useState<ListingFilter>({
     budget: 'all',
-    rooms: '',
+    rooms: 'all',
     adults: 0,
     children: 0,
     pets: 0,
   })
   const [page, setPage] = useState(1)
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
   const source = useMemo(() => {
     const groups = sections?.length ? sections : [{ label: city ?? 'Basel', apartments }]
     return groups.flatMap((group) => group.apartments.map((apartment) => ({ label: group.label, apartment })))
@@ -66,6 +67,15 @@ export function WowListings({
   }
   const headingCity = city ?? blocks[0]?.label ?? sections?.[0]?.label ?? 'Basel'
   const headingLabel = cityDisplayName(headingCity, language)
+  const mapMarkers = useMemo(
+    () => visible.map(({ apartment }) => ({
+      id: apartment.id,
+      title: apartment.address,
+      address: apartment.address,
+      city: apartment.city,
+    })),
+    [visible],
+  )
 
   return (
     <>
@@ -82,7 +92,9 @@ export function WowListings({
             {blocks.map((block, index) => (
               <Fragment key={`${block.label}-${index}`}>
                 {index > 0 && <h2 className="listing-section-title">{title} <span>{cityDisplayName(block.label, language)}</span></h2>}
-                {block.apartments.map((apartment) => <ApartmentListingCard key={apartment.id} apartment={apartment} />)}
+                {block.apartments.map((apartment) => (
+                  <ApartmentListingCard key={apartment.id} apartment={apartment} onHover={setHoveredId} />
+                ))}
               </Fragment>
             ))}
           </section>
@@ -91,7 +103,14 @@ export function WowListings({
               {language === 'EN' ? 'No apartments match this selection.' : 'Keine Apartments entsprechen der Auswahl.'}
             </p>
           )}
-          <ApartmentMap city={headingLabel} />
+          <ApartmentMap
+            city={headingLabel}
+            activeId={hoveredId}
+            markers={mapMarkers}
+            onMarkerClick={(id) => {
+              document.getElementById(`listing-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            }}
+          />
           <nav className="pagination" aria-label="Seitennavigation">
             <button type="button" aria-label="Vorherige Seite" disabled={safePage <= 1} onClick={() => setPage((current) => Math.max(1, current - 1))}>
               <Arrow direction="left" />
