@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { SayHelloPage } from '@/components/say-hello-page'
+import { redirect } from 'next/navigation'
 
 export const metadata: Metadata = {
   title: 'Say hello',
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default function BusinessApartmentContactPage() {
-  return <SayHelloPage />
+  redirect('/contact')
 }

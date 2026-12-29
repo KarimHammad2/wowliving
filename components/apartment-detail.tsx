@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { apartmentDetail, type TravelMode } from '@/lib/apartment-detail'
-import type { Apartment } from '@/lib/site'
+import { apartmentInquiryPath, type Apartment } from '@/lib/site'
 import { ApartmentGallery, FloorPlanButton } from './apartment-gallery'
 import { GoogleMapCanvas } from './google-map-canvas'
 import { useLocale } from './locale-provider'
@@ -132,7 +132,7 @@ export function ApartmentDetail({ apartment }: { apartment: Apartment }) {
                 {detail.price}
               </p>
             </div>
-            <Link className="detail-enquire" href="/contact">{detail.enquire}</Link>
+            <Link className="detail-enquire" href={apartmentInquiryPath(apartment)}>{detail.enquire}</Link>
           </article>
           <ApartmentGallery images={apartment.images} alt={detail.photoAlt} />
         </section>

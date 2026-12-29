@@ -81,7 +81,7 @@ export function MobileContact() {
             <span className="mobile-contact-icon"><PhoneMark /></span>
             <span className="mobile-contact-label">{labels.call}</span>
           </a>
-          <Link className="mobile-contact-action" href="/contact" onClick={() => setOpen(false)}>
+          <Link className="mobile-contact-action" href="/inquiry" onClick={() => setOpen(false)}>
             <span className="mobile-contact-icon"><MailMark /></span>
             <span className="mobile-contact-label">{labels.inquire}</span>
           </Link>

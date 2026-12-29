@@ -35,10 +35,10 @@ export function ApartmentImageCarousel({
       {count > 1 ? (
         <div className="card-arrows">
           <button type="button" aria-label="Vorheriges Bild" onClick={(event) => { event.preventDefault(); event.stopPropagation(); step(-1) }}>
-            <Arrow direction="left" />
+            <Arrow direction="left" size={40} strokeWidth={2} />
           </button>
           <button type="button" aria-label="Nächstes Bild" onClick={(event) => { event.preventDefault(); event.stopPropagation(); step(1) }}>
-            <Arrow direction="right" />
+            <Arrow direction="right" size={40} strokeWidth={2} />
           </button>
         </div>
       ) : null}

@@ -170,9 +170,10 @@ export function WowHeader() {
           <div className="header-quick-anchor" data-locations="">
             <div className="header-quick-links">
               <button className="quick-link" type="button" aria-expanded={locationsOpen} aria-controls="location-menu" onClick={() => setLocationsOpen((open) => !open)}>
-                <Chevron />{labels.locations}
+                <span className="quick-link-icon"><Chevron size={20} strokeWidth={1.667} /></span>
+                {labels.locations}
               </button>
-              <Link className="quick-link quick-link--inquire" href="/contact">
+              <Link className="quick-link quick-link--inquire" href="/inquiry">
                 <span className="inquire-rest">{labels.inquire}</span>
                 <span className="inquire-talk">{labels.talk}</span>
               </Link>

@@ -5,6 +5,7 @@ import { Arrow } from './icons'
 import { ApartmentFilters, type ListingFilter } from './apartment-filters'
 import { ApartmentListingCard } from './apartment-listing-card'
 import { ApartmentMap } from './apartment-map'
+import { apartmentMatchesFilters, closestApartments } from '@/lib/listings'
 import { cityDisplayName, type Apartment } from '@/lib/site'
 import { WowFooter } from './wow-footer'
 import { useLocale } from './locale-provider'
@@ -12,15 +13,6 @@ import { useLocale } from './locale-provider'
 export type ListingSection = {
   label: string
   apartments: Apartment[]
-}
-
-function guestCapacity(rooms: number) {
-  if (rooms <= 1.5) return 2
-  if (rooms <= 2.5) return 2
-  if (rooms <= 3) return 3
-  if (rooms <= 3.5) return 4
-  if (rooms <= 4.5) return 5
-  return 6
 }
 
 export function WowListings({
@@ -48,13 +40,13 @@ export function WowListings({
     const groups = sections?.length ? sections : [{ label: city ?? 'Basel', apartments }]
     return groups.flatMap((group) => group.apartments.map((apartment) => ({ label: group.label, apartment })))
   }, [apartments, sections, city])
-  const filtered = useMemo(() => source.filter(({ apartment }) => {
-    const budgetMatch = filters.budget === 'all' || apartment.price.includes(filters.budget)
-    const roomMatch = filters.rooms === '' || filters.rooms === 'all' || apartment.rooms === Number(filters.rooms)
-    const guests = filters.adults + filters.children
-    const peopleMatch = guests === 0 || guests <= guestCapacity(apartment.rooms)
-    return budgetMatch && roomMatch && peopleMatch
-  }), [source, filters])
+  const exact = useMemo(
+    () => source.filter(({ apartment }) => apartmentMatchesFilters(apartment, filters)),
+    [source, filters],
+  )
+  const filtersActive = filters.budget !== 'all' || (filters.rooms !== 'all' && filters.rooms !== '') || filters.adults + filters.children + filters.pets > 0
+  const noExactMatch = filtersActive && exact.length === 0
+  const filtered = noExactMatch ? closestApartments(source, filters) : exact
   const pageSize = 14
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
   const safePage = Math.min(page, pageCount)
@@ -76,6 +68,9 @@ export function WowListings({
     })),
     [visible],
   )
+  const emptyCopy = language === 'EN'
+    ? { title: 'Your search returned no results', hint: 'Adjust your filters and try again.' }
+    : { title: 'Ihre Suche lieferte keine Resultate', hint: 'Passen Sie Ihre Filter an und versuchen Sie es erneut.' }
 
   return (
     <>
@@ -89,6 +84,12 @@ export function WowListings({
         <div className="listing-layout">
           <h1 className="page-title">{title} <span>{headingLabel}</span></h1>
           <section className="listing-grid" aria-label={`${title} ${headingLabel}`}>
+            {noExactMatch && (
+              <div className="empty-listings" role="status">
+                <strong>{emptyCopy.title}</strong>
+                <p>{emptyCopy.hint}</p>
+              </div>
+            )}
             {blocks.map((block, index) => (
               <Fragment key={`${block.label}-${index}`}>
                 {index > 0 && <h2 className="listing-section-title">{title} <span>{cityDisplayName(block.label, language)}</span></h2>}
@@ -98,11 +99,6 @@ export function WowListings({
               </Fragment>
             ))}
           </section>
-          {filtered.length === 0 && (
-            <p className="empty-listings" role="status">
-              {language === 'EN' ? 'No apartments match this selection.' : 'Keine Apartments entsprechen der Auswahl.'}
-            </p>
-          )}
           <ApartmentMap
             city={headingLabel}
             activeId={hoveredId}

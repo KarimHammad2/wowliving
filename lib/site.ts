@@ -28,8 +28,16 @@ export function apartmentPath(apartment: Pick<Apartment, 'id' | 'city'>) {
   return `/serviced-apartments/${citySlug(apartment.city)}/apartments/${apartment.id}`
 }
 
+export function apartmentInquiryPath(apartment: Pick<Apartment, 'id'>) {
+  return `/inquiry?apartment=${encodeURIComponent(apartment.id)}`
+}
+
 export function findApartment(city: string, id: string) {
   return baselApartments.find((apartment) => apartment.id === id && citySlug(apartment.city) === city.toLowerCase()) ?? null
+}
+
+export function findApartmentById(id: string) {
+  return baselApartments.find((apartment) => apartment.id === id) ?? null
 }
 
 export const phoneDisplay = '+41 41 552 33 33'

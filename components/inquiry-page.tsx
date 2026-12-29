@@ -19,7 +19,13 @@ function PhoneIcon() {
   )
 }
 
-export function InquiryPage() {
+export function InquiryPage({
+  initialLocation = '',
+  initialProperty = '',
+}: {
+  initialLocation?: string
+  initialProperty?: string
+}) {
   const { language } = useLocale()
   const [indefinite, setIndefinite] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -89,7 +95,7 @@ export function InquiryPage() {
               <p>{copy.successText}</p>
             </div>
           ) : (
-            <form className="inquiry-form" noValidate onSubmit={onSubmit}>
+            <form className="inquiry-form" key={`${initialLocation}-${initialProperty}`} noValidate onSubmit={onSubmit}>
               <div className="inquiry-row">
                 <Field label={copy.company} name="company" />
                 <Field label={copy.name} name="name" autoComplete="name" error={errors.name} />
@@ -106,7 +112,7 @@ export function InquiryPage() {
               <div className="inquiry-row">
                 <div className={`inquiry-field${errors.location ? ' is-invalid' : ''}`}>
                   <label htmlFor="location">{copy.location}</label>
-                  <select id="location" name="location" defaultValue="" aria-invalid={errors.location ? true : undefined}>
+                  <select id="location" name="location" defaultValue={initialLocation} aria-invalid={errors.location ? true : undefined}>
                     <option value="">{copy.pleaseSelect}</option>
                     {inquiryLocations.map((location) => (
                       <option key={location.value} value={location.value}>{language === 'EN' ? location.en : location.de}</option>
@@ -116,7 +122,7 @@ export function InquiryPage() {
                 </div>
                 <div className="inquiry-field">
                   <label htmlFor="property">{copy.property}</label>
-                  <select id="property" name="property" defaultValue="">
+                  <select id="property" name="property" defaultValue={initialProperty}>
                     <option value="">{copy.pleaseSelect}</option>
                     {inquiryProperties.map((property) => (
                       <option key={property} value={property}>{property}</option>

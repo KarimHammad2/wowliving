@@ -1,6 +1,9 @@
+'use client'
+
 import Link from 'next/link'
 import { apartmentPath, type Apartment } from '@/lib/site'
 import { ApartmentImageCarousel } from './apartment-image-carousel'
+import { useLocale } from './locale-provider'
 
 function formatRooms(rooms: number) {
   return Number.isInteger(rooms) ? String(rooms) : rooms.toFixed(1)
@@ -13,6 +16,8 @@ export function ApartmentListingCard({
   apartment: Apartment
   onHover?: (id: string | null) => void
 }) {
+  const { language } = useLocale()
+  const roomsLabel = language === 'EN' ? 'Rooms' : 'Zimmer'
   return (
     <article
       id={`listing-${apartment.id}`}
@@ -29,7 +34,7 @@ export function ApartmentListingCard({
       </div>
       <div className="listing-meta">
         <p className="listing-specs">
-          {apartment.price} | {formatRooms(apartment.rooms)} Zimmer | {apartment.area} m<sup>2</sup>
+          {apartment.price} | {formatRooms(apartment.rooms)} {roomsLabel} | {apartment.area} m<sup>2</sup>
         </p>
         <p className="listing-address">{apartment.address}</p>
       </div>

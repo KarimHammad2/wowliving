@@ -125,13 +125,25 @@ export function ApartmentFilters({
     setOpen(null)
   }
 
+  const budgetSelected = value.budget !== 'all' && value.budget !== ''
+  const roomsSelected = value.rooms !== 'all' && value.rooms !== ''
+  const peopleSelected = value.adults + value.children + value.pets > 0
+  const budgetLabel = budgetSelected ? `CHF ${value.budget}` : labels.budget
+  const roomsLabel = roomsSelected
+    ? `${value.rooms} ${language === 'EN' ? 'Rooms' : 'Zimmer'}`
+    : labels.rooms
+  const peopleCount = value.adults + value.children
+  const peopleLabel = peopleSelected
+    ? `${peopleCount || value.pets} ${labels.people}`
+    : labels.people
+
   return (
-    <div className="filter-toolbar" ref={rootRef}>
+    <div className="filter-toolbar" ref={rootRef} translate="no">
       <div className="filter-controls">
         <div className={`filter-menu${open === 'budget' ? ' is-open' : ''}`}>
-          <button className="filter-pill" type="button" aria-expanded={open === 'budget'} onClick={() => toggle('budget')}>
-            {labels.budget}
-            <Chevron size={20} />
+          <button className={`filter-pill${budgetSelected ? ' is-selected' : ''}`} type="button" aria-expanded={open === 'budget'} onClick={() => toggle('budget')}>
+            {budgetLabel}
+            <Chevron size={20} strokeWidth={2} />
           </button>
           {open === 'budget' && (
             <div className="filter-panel" role="dialog" aria-label={labels.budget}>
@@ -156,9 +168,9 @@ export function ApartmentFilters({
         </div>
 
         <div className={`filter-menu${open === 'rooms' ? ' is-open' : ''}`}>
-          <button className="filter-pill" type="button" aria-expanded={open === 'rooms'} onClick={() => toggle('rooms')}>
-            {labels.rooms}
-            <Chevron size={20} />
+          <button className={`filter-pill${roomsSelected ? ' is-selected' : ''}`} type="button" aria-expanded={open === 'rooms'} onClick={() => toggle('rooms')}>
+            {roomsLabel}
+            <Chevron size={20} strokeWidth={2} />
           </button>
           {open === 'rooms' && (
             <div className="filter-panel" role="dialog" aria-label={labels.rooms}>
@@ -183,9 +195,9 @@ export function ApartmentFilters({
         </div>
 
         <div className={`filter-menu${open === 'people' ? ' is-open' : ''}`}>
-          <button className="filter-pill" type="button" aria-expanded={open === 'people'} onClick={() => toggle('people')}>
-            {labels.people}
-            <Chevron size={20} />
+          <button className={`filter-pill${peopleSelected ? ' is-selected' : ''}`} type="button" aria-expanded={open === 'people'} onClick={() => toggle('people')}>
+            {peopleLabel}
+            <Chevron size={20} strokeWidth={2} />
           </button>
           {open === 'people' && (
             <div className="filter-panel filter-panel--people" role="dialog" aria-label={labels.people}>

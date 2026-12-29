@@ -41,7 +41,7 @@ export function WowFooter({
         </div>
         <div className="footer-cta">
           <h2>{headline ?? 'Let’s start something great.'}</h2>
-          <Link className="outline-button outline-button--mauve" href="/contact">{inquire}</Link>
+          <Link className="outline-button outline-button--mauve" href="/inquiry">{inquire}</Link>
         </div>
         <FooterIllustration />
         <div className="footer-social">

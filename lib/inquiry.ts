@@ -1,4 +1,16 @@
 import type { Language } from '@/components/locale-provider'
+import type { Apartment } from '@/lib/site'
+
+const inquiryLocationByCity: Record<string, string> = {
+  Basel: 'basel',
+  Zug: 'zug',
+  Hünenberg: 'zug',
+  Walchwil: 'zug',
+  Luzern: 'lucerne',
+  Zürich: 'zurich',
+  Schwyz: 'schwyz',
+  Solothurn: 'solothurn',
+}
 
 export const inquiryLocations = [
   { value: 'zurich', de: 'Zürich', en: 'Zurich' },
@@ -120,3 +132,13 @@ export const inquiryCopy = {
 } as const
 
 export type InquiryCopy = (typeof inquiryCopy)[Language]
+
+export function inquiryLocationForCity(city: string) {
+  return inquiryLocationByCity[city] ?? ''
+}
+
+export function inquiryPropertyForApartment(apartment: Pick<Apartment, 'address'>) {
+  const street = apartment.address.split(',')[0]?.trim().toLowerCase() ?? ''
+  if (!street) return ''
+  return inquiryProperties.find((property) => property.toLowerCase().startsWith(street)) ?? ''
+}
